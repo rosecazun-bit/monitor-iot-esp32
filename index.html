@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Monitor IoT | ESP32 + BMP280</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">INTERNET DE LAS COSAS · MONITOREO AMBIENTAL</p>
+      <h1>Monitor IoT</h1>
+      <p class="subtitle">ESP32 + BMP280 · Panel de mediciones</p>
+    </div>
+    <div class="connection"><span id="statusDot" class="dot"></span><span id="connectionText">Comprobando conexión...</span></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div>
+        <label for="deviceFilter">Dispositivo</label>
+        <select id="deviceFilter"><option value="all">Todos los dispositivos</option></select>
+      </div>
+      <div>
+        <label for="rangeFilter">Periodo</label>
+        <select id="rangeFilter">
+          <option value="24">Últimas 24 horas</option>
+          <option value="168">Últimos 7 días</option>
+          <option value="720">Últimos 30 días</option>
+          <option value="all">Todo el historial (máx. 1000)</option>
+        </select>
+      </div>
+      <button id="refreshBtn">Actualizar datos</button>
+    </section>
+
+    <section class="cards">
+      <article class="metric"><span>Temperatura actual</span><strong id="temperatureValue">-- °C</strong><small id="temperatureTime">Sin lecturas</small></article>
+      <article class="metric"><span>Presión atmosférica</span><strong id="pressureValue">-- hPa</strong><small>Última medición</small></article>
+      <article class="metric"><span>Altitud estimada</span><strong id="altitudeValue">-- m</strong><small>Calculada por el BMP280</small></article>
+      <article class="metric"><span>Registros consultados</span><strong id="recordCount">0</strong><small id="deviceCount">0 dispositivos</small></article>
+    </section>
+
+    <section class="chart-grid">
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Temperatura</h2><p>Evolución en grados Celsius</p></div></div>
+        <div class="chart-wrap"><canvas id="temperatureChart"></canvas></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Presión atmosférica</h2><p>Evolución en hectopascales</p></div></div>
+        <div class="chart-wrap"><canvas id="pressureChart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><h2>Dispositivos detectados</h2><p>Dispositivos que han enviado al menos una lectura</p></div>
+      </div>
+      <div class="table-scroll"><table><thead><tr><th>Identificador</th><th>Último reporte</th><th>Estado estimado</th><th>Registros</th></tr></thead><tbody id="devicesBody"><tr><td colspan="4">Cargando...</td></tr></tbody></table></div>
+      <p class="hint">El estado se considera “En línea” si el dispositivo reportó durante los últimos 2 minutos. Es una estimación basada en su última lectura.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Historial de mediciones</h2><p>Detalle de los registros recibidos</p></div><button class="secondary" id="csvBtn">Descargar CSV</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Fecha y hora</th><th>Dispositivo</th><th>Temperatura</th><th>Presión</th><th>Altitud</th></tr></thead><tbody id="historyBody"><tr><td colspan="5">Cargando...</td></tr></tbody></table></div>
+      <p class="hint">Se muestran como máximo los 100 registros más recientes en esta tabla. El filtro permite consultar hasta 1000 registros para el análisis.</p>
+    </section>
+    <footer>Proyecto académico IoT · Los datos se almacenan en Supabase.</footer>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
