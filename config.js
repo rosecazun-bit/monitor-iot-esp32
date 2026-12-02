@@ -5,5 +5,5 @@
   También puede aparecer la antigua clave anon (eyJ...).
   No pegues nunca la clave secret ni service_role.
 */
-window.SUPABASE_URL = "https://nriuuhvugoajsrmluuvg.supabase.co/rest/v1/";
+window.SUPABASE_URL = "https://nriuuhvugoajsrmluuvg.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_M1T66RasH63Z86ELB_pVdQ_DwNYi7xz";
